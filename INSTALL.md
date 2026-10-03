@@ -1,6 +1,6 @@
 ### Please Follow Installation steps one by one
 
-1. We will be using curl to fetch the official installer
+1. Open your terminal and it should be running BASH. We will be using curl to fetch the official installer
    ```
    sudo apt-get install -y curl
    ```
@@ -130,7 +130,11 @@ in
 > [!NOTE]
 > `flake.nix` is the modern blueprint and source of truth for your environment, while `shell.nix` serves as a backward-compatibility bridge for older commands.
 
-7. Now you are ready to go, let's launch your nix-shell.
+7. Now you are ready to go, let's launch your nix-shell. But before we do that lets run the native Nix command to evaluate your flake and lock the dependencies.
+   ```
+   nix flake lock
+   ```
+   Finally now let's launch your nix-shell
    ``` 
    nix-shell
    ```
