@@ -1,6 +1,6 @@
 let
   # Automatically fetch the flake compatibility bridge
-  flake-compat = import (fetchTarball "https://github.com/edolstra/flake-compat/archive/master.tar.gz") {
+  flake-compat = import (fetchTarball "https://github.com/NixOS/flake-compat/archive/master.tar.gz") {
     src = ./.;
   };
 in
