@@ -6,7 +6,11 @@
    ```
 2. This script installs Nix and automatically configures the required LibreLane binary caches and experimental features (flakes).
    ```
-   curl --proto '=https' --tlsv1.2 -fsSL https://artifacts.nixos.org/nix-installer | sh -s -- install --no-confirm --extra-conf "    extra-substituters = https://nix-cache.fossi-foundation.org    extra-trusted-public-keys = nix-cache.fossi-foundation.org:3+K59iFwXqKsL7BNu6Guy0v+uTlwsxYQxjspXzqLYQs=    extra-experimental-features = nix-command flakes"
+   curl --proto '=https' --tlsv1.2 -fsSL https://artifacts.nixos.org/nix-installer | sh -s -- install --no-confirm --extra-conf "
+       extra-substituters = https://nix-cache.fossi-foundation.org
+       extra-trusted-public-keys = nix-cache.fossi-foundation.org:3+K59iFwXqKsL7BNu6Guy0v+uTlwsxYQxjspXzqLYQs=
+       extra-experimental-features = nix-command flakes
+   "
    ```
 3. **CRITICAL:** _Close your current terminal completely_ and _open a new one_.
    To test if nix is installed try executing this,
@@ -17,7 +21,7 @@
    The expected output should be like this
    ```
    [keval@archlinux ~]$ nix --version
-   nix (Nix) 2.35.1
+   nix (Nix) 2.36.1
    ```
 4. Make a folder in your home directory where you want to store your projects and `cd` to navigate into that foldere
    ```
@@ -49,7 +53,7 @@
   };
 
   inputs = {
-    nix-eda.url = "github:fossi-foundation/nix-eda/7.4.0";
+    nix-eda.url = "github:fossi-foundation/nix-eda/8.2.0";
     librelane = {
       url = "github:librelane/librelane/dev";
       inputs.nix-eda.follows = "nix-eda";
@@ -91,7 +95,7 @@
           trellis
           openfpgaloader
           
-          # Analog & Layout
+          # Extra Analog & Layout
           xschem
           xterm
           ngspice
@@ -119,7 +123,7 @@
 ```
 let
   # Automatically fetch the flake compatibility bridge
-  flake-compat = import (fetchTarball "https://github.com/edolstra/flake-compat/archive/master.tar.gz") {
+  flake-compat = import (fetchTarball "https://github.com/NixOS/flake-compat/archive/master.tar.gz") {
     src = ./.;
   };
 in
